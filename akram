@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Mini ChatGPT</title>
+<style>
+    body {
+        font-family: Arial;
+        background: #343541;
+        color: white;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+    }
+
+    .chat-box {
+        flex: 1;
+        padding: 20px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .message {
+        margin: 10px 0;
+        padding: 10px;
+        border-radius: 10px;
+        max-width: 70%;
+    }
+
+    .user {
+        background: #0b93f6;
+        align-self: flex-end;
+    }
+
+    .bot {
+        background: #444654;
+        align-self: flex-start;
+    }
+
+    .input-area {
+        display: flex;
+        padding: 10px;
+        background: #202123;
+    }
+
+    input {
+        flex: 1;
+        padding: 10px;
+        border: none;
+        outline: none;
+        border-radius: 5px;
+    }
+
+    button {
+        margin-left: 10px;
+        padding: 10px 20px;
+        border: none;
+        background: #19c37d;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="chat-box" id="chat"></div>
+
+<div class="input-area">
+    <input type="text" id="input" placeholder="اكتب سؤالك...">
+    <button onclick="sendMessage()">إرسال</button>
+</div>
+
+<script>
+function sendMessage() {
+    let input = document.getElementById("input");
+    let chat = document.getElementById("chat");
+
+    if (input.value.trim() === "") return;
+
+    // رسالة المستخدم
+    let userMsg = document.createElement("div");
+    userMsg.className = "message user";
+    userMsg.innerText = input.value;
+    chat.appendChild(userMsg);
+
+    // الردود العشوائية
+    let replies = ["معلاباليش", "منمدش", "امشي قود"];
+    let randomReply = replies[Math.floor(Math.random() * replies.length)];
+
+    // رسالة البوت
+    let botMsg = document.createElement("div");
+    botMsg.className = "message bot";
+    botMsg.innerText = randomReply;
+    chat.appendChild(botMsg);
+
+    input.value = "";
+    chat.scrollTop = chat.scrollHeight;
+}
+</script>
+
+</body>
+</html>
